@@ -23,10 +23,41 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitted(true)
-    setTimeout(() => {
-      setFormData({ name: "", email: "", subject: "", message: "" })
-      setSubmitted(false)
-    }, 3000)
+
+    // EmailJS Integration
+    // Service ID: service_0akf3cf
+    // Template ID: template_hm93tmh
+    // Public Key: guUlCZsW5GDKUm8-6
+
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      subject: formData.subject,
+      title: formData.subject, // Added to match {{title}} in your template
+      message: formData.message,
+      time: new Date().toLocaleString(),
+    }
+
+    import("@emailjs/browser").then((emailjs) => {
+      emailjs
+        .send("service_0akf3cf", "template_hm93tmh", templateParams, "guUlCZsW5GDKUm8-6")
+        .then(
+          (result) => {
+            console.log("Email sent successfully:", result.text)
+            setFormData({ name: "", email: "", subject: "", message: "" })
+            // Keep the success message visible for a bit or let the user see it
+            // The original code set submitted to false after 3 seconds, we might want to keep it true or reset it
+            setTimeout(() => {
+              setSubmitted(false)
+            }, 5000)
+          },
+          (error) => {
+            console.error("Email sending failed:", error.text)
+            alert("Failed to send email. Please try again.")
+            setSubmitted(false)
+          },
+        )
+    })
   }
 
   return (
@@ -46,8 +77,8 @@ export default function ContactPage() {
             {
               icon: Mail,
               title: "Email",
-              value: "info@agriforge.ai",
-              link: "mailto:info@agriforge.ai",
+              value: "agriforgehelp@gmail.com",
+              link: "mailto:agriforgehelp@gmail.com",
             },
             {
               icon: Phone,
@@ -58,8 +89,8 @@ export default function ContactPage() {
             {
               icon: MapPin,
               title: "Location",
-              value: "India",
-              link: "#",
+              value: "Vadodara, India",
+              link: "https://www.google.com/maps/place/Vadodara",
             },
           ].map((contact, index) => {
             const Icon = contact.icon
