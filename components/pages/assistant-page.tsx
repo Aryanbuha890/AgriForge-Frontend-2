@@ -57,7 +57,7 @@ export default function AssistantPage() {
     try {
       // Call real API
       const response = await apiClient.chat(input, (selectedLang || lastDetectedLang), lastActualScript)
-      
+
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: "ai",
@@ -67,7 +67,7 @@ export default function AssistantPage() {
       }
 
       setMessages((prev) => [...prev, aiMessage])
-      
+
       // Auto-play voice response if enabled
       if (response.auto_speak) {
         setTimeout(() => {
@@ -107,7 +107,7 @@ export default function AssistantPage() {
         await rec.start()
         setStream(rec.stream)
         console.log('WAV recording started...')
-        
+
       } catch (error) {
         console.error('Microphone access error:', error)
         setIsListening(false)
@@ -127,7 +127,7 @@ export default function AssistantPage() {
           console.log('Actual script:', response.actual_script)
           setLastDetectedLang(response.detected_language)
           setLastActualScript(response.actual_script)
-          
+
           // Auto-send the transcribed message for immediate response
           if (response.transcription && response.transcription.trim()) {
             setTimeout(() => {
@@ -160,7 +160,7 @@ export default function AssistantPage() {
       try {
         // Call real image diagnosis API
         const response = await apiClient.imageDiagnosis(file)
-        
+
         const treatmentText = response.treatment.join(' 2) ')
         const aiMessage: Message = {
           id: (Date.now() + 1).toString(),
@@ -169,12 +169,12 @@ export default function AssistantPage() {
           timestamp: new Date(),
         }
         setMessages((prev) => [...prev, aiMessage])
-        
+
         // Auto-play voice response
         setTimeout(() => {
           handleTextToSpeech(aiMessage.content, 'hi')
         }, 500)
-        
+
       } catch (error) {
         console.error('Image diagnosis error:', error)
         const errorMessage: Message = {
@@ -201,10 +201,24 @@ export default function AssistantPage() {
     }
   }
 
+  const languages = [
+    { code: "", label: "Auto" },
+    { code: "hi", label: "हिंदी" },
+    { code: "en", label: "English" },
+    { code: "bn", label: "বাংলা" },
+    { code: "gu", label: "ગુજરાતી" },
+    { code: "kn", label: "ಕನ್ನಡ" },
+    { code: "ml", label: "മലയാളം" },
+    { code: "mr", label: "मराठी" },
+    { code: "or", label: "ଓଡ଼ିଆ" },
+    { code: "ta", label: "தமிழ்" },
+    { code: "te", label: "తెలుగు" },
+  ]
+
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-green-50 to-amber-50 dark:from-gray-950 dark:to-gray-900">
-      {/* Header */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 shadow-sm">
+    <div className="fixed top-16 inset-x-0 bottom-0 flex flex-col bg-gradient-to-br from-green-50 to-amber-50 dark:from-gray-950 dark:to-gray-900 z-40">
+      {/* Header - Fixed Top of the component */}
+      <div className="flex-none bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 shadow-sm z-50">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">KrishiMitra AI Assistant</h1>
@@ -213,10 +227,10 @@ export default function AssistantPage() {
         </div>
       </div>
 
-      {/* Messages Container */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        <div className="max-w-4xl mx-auto">
-          <AnimatePresence>
+      {/* Messages Container - Scrollable Middle */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
+        <div className="max-w-4xl mx-auto pb-4">
+          <AnimatePresence mode="popLayout">
             {messages.map((message) => (
               <motion.div
                 key={message.id}
@@ -226,13 +240,12 @@ export default function AssistantPage() {
                 className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
-                    message.type === "user"
+                  className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${message.type === "user"
                       ? "bg-green-600 text-white rounded-br-none"
                       : "bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-none shadow-md"
-                  }`}
+                    }`}
                 >
-                  <p className="text-sm">{message.content}</p>
+                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-xs opacity-70">
                       {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -263,13 +276,13 @@ export default function AssistantPage() {
             </motion.div>
           )}
 
-          <div ref={messagesEndRef} />
+          <div ref={messagesEndRef} className="h-4" />
         </div>
       </div>
 
-      {/* Input Area */}
-      <div className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 p-4">
-        <div className="max-w-4xl mx-auto">
+      {/* Input Area - Fixed Bottom */}
+      <div className="flex-none bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 z-50">
+        <div className="max-w-4xl mx-auto p-4">
           {isListening && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -285,25 +298,20 @@ export default function AssistantPage() {
             </motion.div>
           )}
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 items-center">
             <select
               value={selectedLang}
               onChange={(e) => setSelectedLang(e.target.value)}
-              className="px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className="px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
               title="Language (optional)"
             >
-              <option value="">Auto</option>
-              <option value="hi">Hindi</option>
-              <option value="en">English</option>
-              <option value="bn">Bengali</option>
-              <option value="gu">Gujarati</option>
-              <option value="kn">Kannada</option>
-              <option value="ml">Malayalam</option>
-              <option value="mr">Marathi</option>
-              <option value="or">Odia</option>
-              <option value="ta">Tamil</option>
-              <option value="te">Telugu</option>
+              {languages.map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.label}
+                </option>
+              ))}
             </select>
+
             <input
               type="text"
               value={input}
@@ -317,17 +325,16 @@ export default function AssistantPage() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleVoiceInput}
-              className={`p-3 rounded-lg transition-colors ${
-                isListening
+              className={`p-3 rounded-lg transition-colors flex-none ${isListening
                   ? "bg-blue-600 text-white"
                   : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700"
-              }`}
+                }`}
               title="Voice Input"
             >
               <Mic className="w-5 h-5" />
             </motion.button>
 
-            <label className="p-3 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-pointer transition-colors">
+            <label className="p-3 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-pointer transition-colors flex-none">
               <Upload className="w-5 h-5" />
               <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
             </label>
@@ -337,15 +344,15 @@ export default function AssistantPage() {
               whileTap={{ scale: 0.95 }}
               onClick={handleSendMessage}
               disabled={!input.trim() || isLoading}
-              className="p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-none"
               title="Send Message"
             >
               <Send className="w-5 h-5" />
             </motion.button>
           </div>
 
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-            🌐 Supports: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Tamil, Telugu
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+            🌐 Supports: हिंदी, English, বাংলা, ગુજરાતી, ಕನ್ನಡ, മലയാളം, मराठी, ଓଡ଼ିଆ, தமிழ், తెలుగు
           </p>
         </div>
       </div>

@@ -30,12 +30,10 @@ export default function ContactPage() {
     // Public Key: guUlCZsW5GDKUm8-6
 
     const templateParams = {
-      name: formData.name,
-      email: formData.email,
+      from_name: formData.name,
+      from_email: formData.email,
       subject: formData.subject,
-      title: formData.subject, // Added to match {{title}} in your template
       message: formData.message,
-      time: new Date().toLocaleString(),
     }
 
     import("@emailjs/browser").then((emailjs) => {
@@ -77,8 +75,8 @@ export default function ContactPage() {
             {
               icon: Mail,
               title: "Email",
-              value: "agriforgehelp@gmail.com",
-              link: "mailto:agriforgehelp@gmail.com",
+              value: "info@agriforge.ai",
+              link: "mailto:info@agriforge.ai",
             },
             {
               icon: Phone,
@@ -89,8 +87,8 @@ export default function ContactPage() {
             {
               icon: MapPin,
               title: "Location",
-              value: "Vadodara, India",
-              link: "https://www.google.com/maps/place/Vadodara",
+              value: "India",
+              link: "#",
             },
           ].map((contact, index) => {
             const Icon = contact.icon

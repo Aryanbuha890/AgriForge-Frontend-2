@@ -96,8 +96,8 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-green-100">
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
-                <a href="mailto:info@agriforge.ai" className="hover:text-white transition">
-                  info@agriforge.ai
+                <a href="mailto:agriforgehelp@gmail.com" className="hover:text-white transition">
+                  agriforgehelp@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
-                <span>India</span>
+                <span>Vadodara, India</span>
               </li>
             </ul>
           </motion.div>
