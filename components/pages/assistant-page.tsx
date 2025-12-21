@@ -303,7 +303,7 @@ export default function AssistantPage() {
             <select
               value={selectedLang}
               onChange={(e) => setSelectedLang(e.target.value)}
-              className="hidden sm:block sm:w-20 md:w-auto px-2 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-xs sm:text-sm min-h-[48px] cursor-pointer transition-colors"
+              className="w-16 sm:w-20 md:w-auto px-1.5 sm:px-2 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-xs sm:text-sm min-h-[48px] cursor-pointer transition-colors"
               title="Language (optional)"
             >
               {languages.map((lang) => (
