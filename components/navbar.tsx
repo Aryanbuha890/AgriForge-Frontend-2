@@ -70,8 +70,8 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   key={item.id}
                   onClick={() => onNavigate(item.id)}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${currentPage === item.id
-                      ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                    ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
+                    : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                     }`}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -87,7 +87,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
+                className="p-2.5 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all active:scale-95 min-h-[48px] min-w-[48px] flex items-center justify-center"
                 aria-label="Toggle mobile menu"
               >
                 {isMobileMenuOpen ? (
@@ -134,8 +134,8 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                     transition={{ delay: index * 0.05 }}
                     onClick={() => handleMobileNavigate(item.id)}
                     className={`w-full text-left px-4 py-4 rounded-lg text-base font-medium transition-colors mb-2 ${currentPage === item.id
-                        ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                      ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                       }`}
                   >
                     {item.label}

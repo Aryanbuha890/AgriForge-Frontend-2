@@ -282,12 +282,12 @@ export default function AssistantPage() {
 
       {/* Input Area - Fixed Bottom */}
       <div className="flex-none bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 z-50">
-        <div className="max-w-4xl mx-auto p-4">
+        <div className="max-w-4xl mx-auto p-3 sm:p-4">
           {isListening && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center gap-2"
+              className="mb-3 p-2.5 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center gap-2"
             >
               <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
@@ -298,11 +298,12 @@ export default function AssistantPage() {
             </motion.div>
           )}
 
-          <div className="flex flex-wrap gap-2 items-center">
+          {/* Single-line input controls */}
+          <div className="flex gap-1.5 sm:gap-2 items-stretch">
             <select
               value={selectedLang}
               onChange={(e) => setSelectedLang(e.target.value)}
-              className="w-24 sm:w-auto px-2 sm:px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-sm min-h-[44px]"
+              className="hidden sm:block sm:w-20 md:w-auto px-2 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-xs sm:text-sm min-h-[48px] cursor-pointer transition-colors"
               title="Language (optional)"
             >
               {languages.map((lang) => (
@@ -317,24 +318,24 @@ export default function AssistantPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
-              placeholder="Ask about crops..."
-              className="flex-1 px-3 sm:px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base min-h-[44px]"
+              placeholder="Ask me anything..."
+              className="flex-1 min-w-0 px-3 sm:px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base min-h-[48px] transition-all"
             />
 
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleVoiceInput}
-              className={`p-3 rounded-lg transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center ${isListening
-                ? "bg-blue-600 text-white"
-                : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700"
+              className={`p-2.5 sm:p-3 rounded-lg transition-all flex-none min-h-[48px] min-w-[48px] flex items-center justify-center active:scale-95 ${isListening
+                ? "bg-blue-600 text-white shadow-lg"
+                : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                 }`}
               title="Voice Input"
             >
               <Mic className="w-5 h-5" />
             </motion.button>
 
-            <label className="p-3 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-pointer transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center">
+            <label className="p-2.5 sm:p-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer transition-all flex-none min-h-[48px] min-w-[48px] flex items-center justify-center active:scale-95">
               <Upload className="w-5 h-5" />
               <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
             </label>
@@ -344,14 +345,14 @@ export default function AssistantPage() {
               whileTap={{ scale: 0.95 }}
               onClick={handleSendMessage}
               disabled={!input.trim() || isLoading}
-              className="p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2.5 sm:p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex-none min-h-[48px] min-w-[48px] flex items-center justify-center shadow-md hover:shadow-lg active:scale-95"
               title="Send Message"
             >
               <Send className="w-5 h-5" />
             </motion.button>
           </div>
 
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center hidden sm:block">
             🌐 Supports: हिंदी, English, বাংলা, ગુજરાતી, ಕನ್ನಡ, മലയാളം, मराठी, ଓଡ଼ିଆ, தமிழ், తెలుగు
           </p>
         </div>
