@@ -70,8 +70,8 @@ export default function FeaturesPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">Platform Features</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 px-4">Platform Features</h1>
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
             Comprehensive tools and capabilities designed specifically for modern Indian farmers
           </p>
         </motion.div>
@@ -114,9 +114,9 @@ export default function FeaturesPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white dark:bg-gray-900 rounded-2xl p-12 shadow-lg border border-gray-200 dark:border-gray-800"
+          className="bg-white dark:bg-gray-900 rounded-2xl p-8 sm:p-12 shadow-lg border border-gray-200 dark:border-gray-800"
         >
-          <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">Why Choose KrishiMitra AI?</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-8 text-gray-900 dark:text-white">Why Choose KrishiMitra AI?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {

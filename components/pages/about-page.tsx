@@ -9,8 +9,8 @@ export default function AboutPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">About AgriForge AI</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 px-4">About AgriForge AI</h1>
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
             Revolutionizing agriculture through artificial intelligence and farmer-centric design
           </p>
         </motion.div>
@@ -21,10 +21,10 @@ export default function AboutPage() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-800"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200 dark:border-gray-800"
           >
             <Target className="w-12 h-12 text-green-600 dark:text-green-400 mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Mission</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Mission</h2>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
               To empower Indian farmers with cutting-edge AI technology, providing them with instant access to expert
               agricultural advice, disease diagnosis, and market insights in their native languages.
@@ -35,10 +35,10 @@ export default function AboutPage() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-800"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200 dark:border-gray-800"
           >
             <Lightbulb className="w-12 h-12 text-amber-600 dark:text-amber-400 mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Vision</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Vision</h2>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
               To create a future where every farmer, regardless of their location or language, has access to world-class
               agricultural expertise, leading to increased productivity, sustainability, and prosperity.
@@ -53,7 +53,7 @@ export default function AboutPage() {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Our Values</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Our Values</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
               { icon: Users, title: "Farmer-Centric", desc: "Designed with farmers, for farmers" },
@@ -85,9 +85,9 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-green-600 to-green-700 dark:from-green-700 dark:to-green-800 rounded-2xl p-12 text-white shadow-2xl"
+          className="bg-gradient-to-r from-green-600 to-green-700 dark:from-green-700 dark:to-green-800 rounded-2xl p-8 sm:p-12 text-white shadow-2xl"
         >
-          <h2 className="text-3xl font-bold mb-6">Our Story</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6">Our Story</h2>
           <p className="text-lg leading-relaxed mb-4">
             AgriForge AI was born from a simple observation: Indian farmers, despite their expertise and hard work,
             often lack access to timely, expert advice on crop diseases, market prices, and modern farming techniques.

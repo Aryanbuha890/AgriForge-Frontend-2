@@ -84,7 +84,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-bold mb-6 text-gray-900 dark:text-white"
+            className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 text-gray-900 dark:text-white px-4"
           >
             Empowering Farmers with{" "}
             <span className="bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
@@ -96,7 +96,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-2xl mx-auto"
+            className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-2xl mx-auto px-4"
           >
             KrishiMitra AI - Your intelligent agricultural advisor available 24/7 in your language
           </motion.p>
@@ -108,7 +108,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             onClick={() => onNavigate("assistant")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all shadow-lg hover:shadow-xl"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all shadow-lg hover:shadow-xl min-h-[44px]"
           >
             Start with KrishiMitra AI
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,8 +126,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">Core Features</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400">Discover what makes KrishiMitra AI special</p>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Core Features</h2>
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 px-4">Discover what makes KrishiMitra AI special</p>
         </motion.div>
 
         <motion.div
@@ -173,8 +173,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">Platform Capabilities</h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">Everything you need for modern farming</p>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">Platform Capabilities</h2>
+            <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 px-4">Everything you need for modern farming</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -212,17 +212,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto bg-gradient-to-r from-green-600 to-green-700 dark:from-green-700 dark:to-green-800 rounded-2xl p-12 text-center text-white shadow-2xl"
+          className="max-w-4xl mx-auto bg-gradient-to-r from-green-600 to-green-700 dark:from-green-700 dark:to-green-800 rounded-2xl p-8 sm:p-12 text-center text-white shadow-2xl"
         >
-          <h2 className="text-4xl font-bold mb-4">Ready to Transform Your Farming?</h2>
-          <p className="text-lg mb-8 text-green-100">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to Transform Your Farming?</h2>
+          <p className="text-base sm:text-lg mb-8 text-green-100">
             Start using KrishiMitra AI today and experience the future of agriculture
           </p>
           <motion.button
             onClick={() => onNavigate("assistant")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors"
+            className="bg-white text-green-600 px-6 sm:px-8 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors min-h-[44px]"
           >
             Launch Assistant
           </motion.button>

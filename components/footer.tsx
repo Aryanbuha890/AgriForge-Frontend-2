@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-gradient-to-r from-green-900 to-amber-900 text-white mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -16,7 +16,7 @@ export default function Footer() {
               <Leaf className="w-6 h-6" />
               <span className="font-bold text-lg">AgriForge AI</span>
             </div>
-            <p className="text-green-100 text-sm">
+            <p className="text-green-100 text-sm leading-relaxed">
               Empowering farmers with AI-driven insights for sustainable agriculture.
             </p>
           </motion.div>
@@ -116,7 +116,7 @@ export default function Footer() {
 
         <div className="border-t border-green-800 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between">
-            <p className="text-green-100 text-sm">
+            <p className="text-green-100 text-xs sm:text-sm text-center md:text-left">
               © {currentYear} AgriForge AI. All rights reserved. Built for Smart India Hackathon.
             </p>
             <div className="flex gap-4 mt-4 md:mt-0">

@@ -218,11 +218,11 @@ export default function AssistantPage() {
   return (
     <div className="fixed top-16 inset-x-0 bottom-0 flex flex-col bg-gradient-to-br from-green-50 to-amber-50 dark:from-gray-950 dark:to-gray-900 z-40">
       {/* Header - Fixed Top of the component */}
-      <div className="flex-none bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 shadow-sm z-50">
+      <div className="flex-none bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-3 sm:p-4 shadow-sm z-50">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">KrishiMitra AI Assistant</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Your 24/7 Agricultural Advisor</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">KrishiMitra AI Assistant</h1>
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Your 24/7 Agricultural Advisor</p>
           </div>
         </div>
       </div>
@@ -240,9 +240,9 @@ export default function AssistantPage() {
                 className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${message.type === "user"
-                      ? "bg-green-600 text-white rounded-br-none"
-                      : "bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-none shadow-md"
+                  className={`max-w-[85%] sm:max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${message.type === "user"
+                    ? "bg-green-600 text-white rounded-br-none"
+                    : "bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-none shadow-md"
                     }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -302,7 +302,7 @@ export default function AssistantPage() {
             <select
               value={selectedLang}
               onChange={(e) => setSelectedLang(e.target.value)}
-              className="px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="px-2 sm:px-3 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 text-sm min-h-[44px]"
               title="Language (optional)"
             >
               {languages.map((lang) => (
@@ -318,23 +318,23 @@ export default function AssistantPage() {
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
               placeholder="Ask about crops, diseases, fertilizers, weather..."
-              className="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="flex-1 px-3 sm:px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm sm:text-base min-h-[44px]"
             />
 
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleVoiceInput}
-              className={`p-3 rounded-lg transition-colors flex-none ${isListening
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700"
+              className={`p-3 rounded-lg transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center ${isListening
+                ? "bg-blue-600 text-white"
+                : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700"
                 }`}
               title="Voice Input"
             >
               <Mic className="w-5 h-5" />
             </motion.button>
 
-            <label className="p-3 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-pointer transition-colors flex-none">
+            <label className="p-3 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-pointer transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center">
               <Upload className="w-5 h-5" />
               <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
             </label>
@@ -344,7 +344,7 @@ export default function AssistantPage() {
               whileTap={{ scale: 0.95 }}
               onClick={handleSendMessage}
               disabled={!input.trim() || isLoading}
-              className="p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-none"
+              className="p-3 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex-none min-h-[44px] min-w-[44px] flex items-center justify-center"
               title="Send Message"
             >
               <Send className="w-5 h-5" />

@@ -34,7 +34,7 @@ export default function ImageDiagnosisPage() {
           // Call real API
           toast.loading('Analyzing image...', { id: 'image-analysis' })
           const response = await apiClient.imageDiagnosis(file)
-          
+
           setResult({
             disease: response.disease,
             confidence: response.confidence,
@@ -65,8 +65,8 @@ export default function ImageDiagnosisPage() {
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-amber-50 dark:from-gray-950 dark:to-gray-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Crop Disease Diagnosis</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 px-4">Crop Disease Diagnosis</h1>
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 px-4">
             Upload a photo of your plant and get instant AI-powered diagnosis
           </p>
         </motion.div>
@@ -76,9 +76,9 @@ export default function ImageDiagnosisPage() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-800"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200 dark:border-gray-800"
           >
-            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Upload Plant Image</h2>
+            <h2 className="text-xl sm:text-2xl font-bold mb-6 text-gray-900 dark:text-white">Upload Plant Image</h2>
 
             <label className="block">
               <div className="border-2 border-dashed border-green-300 dark:border-green-700 rounded-xl p-8 text-center cursor-pointer hover:border-green-500 transition-colors">
@@ -128,9 +128,9 @@ export default function ImageDiagnosisPage() {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-800"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200 dark:border-gray-800"
           >
-            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Analysis Result</h2>
+            <h2 className="text-xl sm:text-2xl font-bold mb-6 text-gray-900 dark:text-white">Analysis Result</h2>
 
             {isAnalyzing ? (
               <div className="flex flex-col items-center justify-center py-12 space-y-4">
