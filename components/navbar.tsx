@@ -16,6 +16,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     { id: "home", label: "Home" },
     { id: "assistant", label: "Assistant" },
     { id: "diagnosis", label: "Diagnosis" },
+    { id: "market-yard", label: "Market Yard" },
     { id: "features", label: "Features" },
     { id: "languages", label: "Languages" },
     { id: "about", label: "About" },

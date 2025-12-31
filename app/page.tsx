@@ -22,6 +22,12 @@ export default function App() {
         return <AssistantPage />
       case "diagnosis":
         return <ImageDiagnosisPage />
+      case "market-yard":
+        // Navigate to the dedicated route
+        if (typeof window !== 'undefined') {
+          window.location.href = '/market-yard'
+        }
+        return null
       case "features":
         return <FeaturesPage />
       case "languages":
