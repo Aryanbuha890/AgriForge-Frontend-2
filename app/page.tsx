@@ -1,18 +1,28 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense } from "react"
+import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import HomePage from "@/components/pages/home-page"
 import AssistantPage from "@/components/pages/assistant-page"
 import ImageDiagnosisPage from "@/components/pages/image-diagnosis-page"
 import FeaturesPage from "@/components/pages/features-page"
-import LanguagesPage from "@/components/pages/languages-page"
 import AboutPage from "@/components/pages/about-page"
 import ContactPage from "@/components/pages/contact-page"
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState("home")
+function AppContent() {
+  const searchParams = useSearchParams()
+  const pageParam = searchParams?.get('page')
+  const [currentPage, setCurrentPage] = useState(pageParam || "home")
+
+  // Update page when URL parameter changes
+  useEffect(() => {
+    if (pageParam) {
+      setCurrentPage(pageParam)
+    }
+  }, [pageParam])
 
   const renderPage = () => {
     switch (currentPage) {
@@ -30,8 +40,6 @@ export default function App() {
         return null
       case "features":
         return <FeaturesPage />
-      case "languages":
-        return <LanguagesPage />
       case "about":
         return <AboutPage />
       case "contact":
@@ -42,9 +50,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <>
       <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
       <main className="flex-1">{renderPage()}</main>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <AppContent />
+      </Suspense>
       <Footer />
     </div>
   )

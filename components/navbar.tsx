@@ -18,7 +18,6 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     { id: "diagnosis", label: "Diagnosis" },
     { id: "market-yard", label: "Market Yard" },
     { id: "features", label: "Features" },
-    { id: "languages", label: "Languages" },
     { id: "about", label: "About" },
     { id: "contact", label: "Contact" },
   ]
