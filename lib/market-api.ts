@@ -97,7 +97,7 @@ export async function getCropsForMarket(
         const data = await response.json()
         const records = data.records || []
 
-        const crops: string[] = [...new Set(records.map((r: any) => r.commodity).filter((c: any) => typeof c === 'string' && c))]
+        const crops: string[] = [...new Set(records.map((r: any) => r.commodity).filter((c: any) => typeof c === 'string' && c))] as string[]
         const cropList: string[] = crops.length > 0 ? crops : getDefaultCrops()
 
         saveToCache(cacheKey, cropList)
@@ -121,7 +121,8 @@ export async function getPriceForCrop(
 
     const apiKey = getAPIKey()
     if (!apiKey) {
-        return getMockPrice(state, district, market, crop)
+        console.warn('No API key configured. Please set NEXT_PUBLIC_DATA_GOV_API_KEY in .env.local')
+        return null
     }
 
     try {
@@ -142,7 +143,8 @@ export async function getPriceForCrop(
         const records = data.records || []
 
         if (records.length === 0) {
-            return getMockPrice(state, district, market, crop)
+            console.warn('No price data found for this selection')
+            return null
         }
 
         // Get the most recent record
@@ -163,7 +165,7 @@ export async function getPriceForCrop(
         return priceData
     } catch (error) {
         console.error('Error fetching price:', error)
-        return getMockPrice(state, district, market, crop)
+        return null
     }
 }
 
@@ -244,23 +246,3 @@ function getDefaultCrops(): string[] {
     ].sort()
 }
 
-// Mock data for development/testing
-function getMockPrice(
-    state: string,
-    district: string,
-    market: string,
-    crop: string
-): MarketPrice {
-    const basePrice = Math.floor(Math.random() * 2000) + 500
-    return {
-        state,
-        district,
-        market,
-        commodity: crop,
-        variety: 'Local',
-        minPrice: basePrice - 200,
-        maxPrice: basePrice + 300,
-        modalPrice: basePrice,
-        priceDate: new Date().toISOString().split('T')[0],
-    }
-}
