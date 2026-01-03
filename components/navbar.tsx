@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Leaf, X } from "lucide-react"
+import { X } from "lucide-react"
+import Image from "next/image"
 
 interface NavbarProps {
   currentPage: string
@@ -41,24 +42,32 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+      <nav className="sticky top-0 z-50 bg-white dark:bg-slate-950 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 cursor-pointer z-50"
+              className="flex items-center gap-3 cursor-pointer z-50"
               onClick={() => {
                 onNavigate("home")
                 setIsMobileMenuOpen(false)
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: "smooth" })
               }}
             >
-              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                <Leaf className="w-6 h-6 text-white" />
+              <div className="relative w-25 h-16 flex-shrink-0 pointer-events-none">
+                <Image
+                  src="/Agriforge_Logo.png"
+                  alt="AgriForge Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
               </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg text-green-600 dark:text-green-400">AgriForge AI</span>
+              <div className="flex flex-col pointer-events-none">
+                <span className="font-bold text-xl text-green-600 dark:text-green-400">AgriForge AI</span>
                 <span className="text-xs text-gray-600 dark:text-gray-400">KrishiMitra</span>
               </div>
             </motion.div>

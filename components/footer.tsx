@@ -1,7 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Leaf, Mail, Phone, MapPin } from "lucide-react"
+import { Mail, Phone, MapPin } from "lucide-react"
+import Image from "next/image"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -12,9 +13,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <div className="flex items-center gap-2 mb-4">
-              <Leaf className="w-6 h-6" />
-              <span className="font-bold text-lg">AgriForge AI</span>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="relative w-12 h-12 flex-shrink-0">
+                <Image
+                  src="/Slide3 zoom.PNG"
+                  alt="AgriForge Logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              <span className="font-bold text-xl">AgriForge AI</span>
             </div>
             <p className="text-green-100 text-sm leading-relaxed">
               Empowering farmers with AI-driven insights for sustainable agriculture.
