@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "AgriForge AI - KrishiMitra",
   description: "AI-powered farmer support and advisory system",
   generator: "v0.app",
+  verification: {
+    google: "FPKVDy8KVvBOnJoSE8YMG6a8xXDTVquTkVCupWIcDi0",
+  },
 }
 
 export default function RootLayout({
@@ -27,9 +30,9 @@ export default function RootLayout({
         <ErrorBoundary>
           {children}
           <Analytics />
-          <Toaster 
-            position="top-right" 
-            richColors 
+          <Toaster
+            position="top-right"
+            richColors
             closeButton
             duration={4000}
           />
