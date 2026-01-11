@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   verification: {
     google: "FPKVDy8KVvBOnJoSE8YMG6a8xXDTVquTkVCupWIcDi0",
   },
+  icons: [
+    { rel: "icon", url: "/favicon.ico", sizes: "any" },
+    { rel: "icon", url: "/favicon.png", type: "image/png" },
+  ],
 }
 
 export default function RootLayout({
@@ -39,6 +43,18 @@ export default function RootLayout({
           />
           <OfflineIndicator />
         </ErrorBoundary>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "AgriForge",
+              url: "https://www.agriforge.earth",
+              logo: "https://www.agriforge.earth/agriforge-logo.png",
+            }),
+          }}
+        />
       </body>
     </html>
   )
