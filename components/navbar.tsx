@@ -67,8 +67,8 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 />
               </div>
               <div className="flex flex-col pointer-events-none">
-                <span className="font-bold text-xl text-green-600 dark:text-green-400">AgriForge AI</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400">KrishiMitra</span>
+                <span className="font-bold text-xl text-green-600 dark:text-green-400">AgriForge</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400">KrishiMitra AI</span>
               </div>
             </motion.div>
 
