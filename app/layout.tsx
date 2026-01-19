@@ -11,9 +11,17 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.agriforge.earth"),
   title: "AgriForge AI - KrishiMitra",
   description: "AI-powered farmer support and advisory system",
   generator: "v0.app",
+  verification: {
+    google: "FPKVDy8KVvBOnJoSE8YMG6a8xXDTVquTkVCupWIcDi0",
+  },
+  icons: [
+    { rel: "icon", url: "/favicon.ico", sizes: "any" },
+    { rel: "icon", url: "/favicon.png", type: "image/png" },
+  ],
 }
 
 export default function RootLayout({
@@ -27,14 +35,26 @@ export default function RootLayout({
         <ErrorBoundary>
           {children}
           <Analytics />
-          <Toaster 
-            position="top-right" 
-            richColors 
+          <Toaster
+            position="top-right"
+            richColors
             closeButton
             duration={4000}
           />
           <OfflineIndicator />
         </ErrorBoundary>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "AgriForge",
+              url: "https://www.agriforge.earth",
+              logo: "https://www.agriforge.earth/agriforge-logo.png",
+            }),
+          }}
+        />
       </body>
     </html>
   )
