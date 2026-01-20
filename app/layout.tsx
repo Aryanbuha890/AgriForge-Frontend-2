@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     google: "FPKVDy8KVvBOnJoSE8YMG6a8xXDTVquTkVCupWIcDi0",
   },
   icons: [
-    { rel: "icon", url: "/favicon.ico", sizes: "any" },
-    { rel: "icon", url: "/favicon.png", type: "image/png" },
+    { rel: "icon", url: "/Agriforge_Logo.png", sizes: "any" },
+    { rel: "icon", url: "/Agriforge_Logo.png", type: "image/png" },
   ],
 }
 
