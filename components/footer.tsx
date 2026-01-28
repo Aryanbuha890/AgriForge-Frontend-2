@@ -25,7 +25,7 @@ export default function Footer() {
               <span className="font-bold text-xl">AgriForge AI</span>
             </div>
             <p className="text-green-100 text-sm leading-relaxed">
-              Empowering farmers with AI-driven insights for sustainable agriculture.
+              Empowering the farmers with AI-driven insights for sustainable agriculture.
             </p>
           </motion.div>
 
