@@ -125,7 +125,7 @@ export default function Footer() {
         <div className="border-t border-green-800 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <p className="text-green-100 text-xs sm:text-sm text-center md:text-left">
-              © {currentYear} AgriForge AI. All rights reserved. Built for Smart India Hackathon.
+              © {currentYear} AgriForge AI. All rights reserved.
             </p>
             <div className="flex gap-4 mt-4 md:mt-0">
               <a href="#" className="text-green-100 hover:text-white transition">
