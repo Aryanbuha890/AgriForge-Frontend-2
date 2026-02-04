@@ -12,6 +12,8 @@ export default function LanguagesPage() {
     { code: "kn", name: "Kannada", nativeName: "ಕನ್ನಡ", flag: "🇮🇳" },
     { code: "ml", name: "Malayalam", nativeName: "മലയാളം", flag: "🇮🇳" },
     { code: "gu", name: "Gujarati", nativeName: "ગુજરાતી", flag: "🇮🇳" },
+    { code: "bn", name: "Bengali", nativeName: "বাংলা", flag: "🇮🇳" },
+    { code: "or", name: "Odia", nativeName: "ଓଡ଼ିଆ", flag: "🇮🇳" },
     { code: "en", name: "English", nativeName: "English", flag: "🇬🇧" },
   ]
 
@@ -46,7 +48,7 @@ export default function LanguagesPage() {
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 px-4">Supported Languages</h1>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
-            KrishiMitra AI supports 8 languages to serve farmers across India
+            KrishiMitra AI supports 10 languages to serve farmers across India
           </p>
         </motion.div>
 

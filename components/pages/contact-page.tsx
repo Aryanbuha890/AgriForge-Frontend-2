@@ -75,20 +75,20 @@ export default function ContactPage() {
             {
               icon: Mail,
               title: "Email",
-              value: "info@agriforge.ai",
-              link: "mailto:info@agriforge.ai",
+              value: "agriforgehelp@gmail.com",
+              link: "mailto:agriforgehelp@gmail.com",
             },
             {
               icon: Phone,
               title: "Phone",
-              value: "+91-1234567890",
-              link: "tel:+91-1234567890",
+              value: "+91-9313198911",
+              link: "tel:+91-9313198911",
             },
             {
               icon: MapPin,
               title: "Location",
-              value: "India",
-              link: "#",
+              value: "Vadodara, Gujarat, India",
+              link: "https://share.google/qn53yJiZzkKPqCRuR",
             },
           ].map((contact, index) => {
             const Icon = contact.icon

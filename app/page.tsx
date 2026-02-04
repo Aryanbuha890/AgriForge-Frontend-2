@@ -2,7 +2,7 @@
 
 import { Suspense } from "react"
 import { useState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams, useRouter } from "next/navigation"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import HomePage from "@/components/pages/home-page"
@@ -14,8 +14,17 @@ import ContactPage from "@/components/pages/contact-page"
 
 function AppContent() {
   const searchParams = useSearchParams()
+  const router = useRouter()
   const pageParam = searchParams?.get('page')
   const [currentPage, setCurrentPage] = useState(pageParam || "home")
+
+  const handleNavigate = (page: string) => {
+    if (page === "market-yard") {
+      router.push("/market-yard")
+    } else {
+      setCurrentPage(page)
+    }
+  }
 
   // Update page when URL parameter changes
   useEffect(() => {
@@ -33,10 +42,6 @@ function AppContent() {
       case "diagnosis":
         return <ImageDiagnosisPage />
       case "market-yard":
-        // Navigate to the dedicated route
-        if (typeof window !== 'undefined') {
-          window.location.href = '/market-yard'
-        }
         return null
       case "features":
         return <FeaturesPage />
@@ -51,7 +56,7 @@ function AppContent() {
 
   return (
     <>
-      <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
+      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <main className="flex-1">{renderPage()}</main>
     </>
   )

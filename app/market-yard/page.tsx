@@ -29,9 +29,8 @@ export default function MarketYardPage() {
         if (page === 'market-yard') return // Already on market yard
 
         // Navigate back to main app with the specific page parameter
-        if (typeof window !== 'undefined') {
-            window.location.href = `/?page=${page}`
-        }
+        // Navigate back to main app with the specific page parameter
+        router.push(`/?page=${page}`)
     }
 
     useEffect(() => {
