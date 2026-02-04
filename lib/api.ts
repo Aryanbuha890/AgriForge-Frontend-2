@@ -31,6 +31,8 @@ export interface DiagnosisResponse {
   confidence: number
   treatment: string[]
   cause: string
+  prevention: string
+  top_3_predictions?: { disease: string; confidence: number }[]
 }
 
 export interface CropClassificationResponse {
@@ -113,10 +115,11 @@ class ApiClient {
     }
   }
 
-  async imageDiagnosis(imageFile: File): Promise<DiagnosisResponse> {
+  async imageDiagnosis(imageFile: File, language: string = 'en'): Promise<DiagnosisResponse> {
     try {
       const formData = new FormData()
       formData.append('image_file', imageFile)
+      formData.append('language', language)
 
       const response = await fetch(`${this.baseUrl}/image-diagnosis`, {
         method: 'POST',
