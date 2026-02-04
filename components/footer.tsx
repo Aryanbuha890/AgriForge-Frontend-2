@@ -134,9 +134,6 @@ export default function Footer() {
               <a href="#" className="text-green-100 hover:text-white transition">
                 Terms
               </a>
-              <a href="#" className="text-green-100 hover:text-white transition">
-                Cookies
-              </a>
             </div>
           </div>
         </div>
