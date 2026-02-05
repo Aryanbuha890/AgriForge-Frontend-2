@@ -29,9 +29,13 @@ function AppContent() {
   // Update page when URL parameter changes
   useEffect(() => {
     if (pageParam) {
-      setCurrentPage(pageParam)
+      if (pageParam === "market-yard") {
+        router.push("/market-yard")
+      } else {
+        setCurrentPage(pageParam)
+      }
     }
-  }, [pageParam])
+  }, [pageParam, router])
 
   const renderPage = () => {
     switch (currentPage) {
