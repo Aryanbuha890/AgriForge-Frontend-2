@@ -129,7 +129,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-4 mt-4 md:mt-0">
               <a href="#" className="text-green-100 hover:text-white transition">
-                Privacy
+                Privacy/Policy
               </a>
               <a href="#" className="text-green-100 hover:text-white transition">
                 Terms
