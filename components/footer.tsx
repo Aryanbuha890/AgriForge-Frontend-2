@@ -128,11 +128,11 @@ export default function Footer() {
               © {currentYear} AgriForge AI. All rights reserved.
             </p>
             <div className="flex gap-4 mt-4 md:mt-0">
-              <a href="#" className="text-green-100 hover:text-white transition">
-                Privacy/Policy
+              <a href="/policy#privacy" className="text-green-100 hover:text-white transition">
+                Privacy
               </a>
-              <a href="#" className="text-green-100 hover:text-white transition">
-                Terms
+              <a href="/policy#terms" className="text-green-100 hover:text-white transition">
+                Terms & Conditions
               </a>
             </div>
           </div>
