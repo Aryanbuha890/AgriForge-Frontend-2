@@ -1,3 +1,5 @@
+import { fetchNewsFromServer } from "@/app/actions/news-actions";
+
 export interface NewsArticle {
     source: {
         id: string | null;
@@ -141,54 +143,50 @@ export async function fetchAgricultureNews(language: SupportedLanguage): Promise
             }
         }
 
-        // 3. If no cached English source, fetch from API
+        // 3. Keep existing fallback for public key, but prefer Server Action
+        // If no cached English source, fetch from API (Server Action preferably)
         if (!sourceIsEnglishCache) {
-            let fetchUrl: string;
-            const queryString = getQueryString();
+            // Try Server Action first (Secure & Handles CORS)
+            try {
+                const serverData = await fetchNewsFromServer();
+                if (serverData && serverData.length > 0) {
+                    articles = serverData;
+                    console.log(`[NewsService] Fetched ${articles.length} articles via Server Action`);
+                } else if (API_KEY) {
+                    // Fallback to client-side fetch ONLY if public key exists and server failed (rare)
+                    let fetchUrl: string;
+                    const queryString = getQueryString();
 
-            if (API_KEY.startsWith('api_live_')) {
-                // APITube Implementation
-                // ALWAYS fetch English news to ensure consistent content for translation
-                const params = new URLSearchParams({
-                    api_key: API_KEY,
-                    q: queryString,
-                    'country.code': 'in',
-                    'language.code': 'en', // FORCE English
-                    limit: '25'
-                });
-                fetchUrl = `https://api.apitube.io/v1/news/everything?${params.toString()}`;
-                console.log(`[NewsService] Fetching from APITube: ${fetchUrl.replace(API_KEY, '***')}`);
-            } else {
-                // NewsAPI.org Implementation
-                // ALWAYS fetch English news
-                const params = new URLSearchParams({
-                    apiKey: API_KEY,
-                    q: queryString,
-                    language: 'en', // FORCE English
-                    sortBy: 'publishedAt',
-                    pageSize: '25'
-                });
-                fetchUrl = `https://newsapi.org/v2/everything?${params.toString()}`;
-                console.log(`[NewsService] Fetching from NewsAPI.org: ${fetchUrl.replace(API_KEY, '***')}`);
-            }
+                    if (API_KEY.startsWith('api_live_')) {
+                        const params = new URLSearchParams({
+                            api_key: API_KEY,
+                            q: queryString,
+                            'country.code': 'in',
+                            'language.code': 'en', // FORCE English
+                            limit: '25'
+                        });
+                        fetchUrl = `https://api.apitube.io/v1/news/everything?${params.toString()}`;
+                    } else {
+                        const params = new URLSearchParams({
+                            apiKey: API_KEY,
+                            q: queryString,
+                            language: 'en', // FORCE English
+                            sortBy: 'publishedAt',
+                            pageSize: '25'
+                        });
+                        fetchUrl = `https://newsapi.org/v2/everything?${params.toString()}`;
+                    }
 
-            const response = await fetch(fetchUrl);
-
-            if (!response.ok) {
-                const errorText = await response.text();
-                console.error(`[NewsService] API Error (${response.status}):`, errorText);
-                throw new Error(`API Error: ${response.status} - ${errorText.substring(0, 100)}`);
-            }
-
-            const data = await response.json();
-
-            // Handle response structure differences
-            if (data.results) {
-                articles = data.results; // APITube often uses 'results'
-            } else if (data.data) {
-                articles = data.data; // Some endpoints use 'data'
-            } else if (data.articles) {
-                articles = data.articles; // NewsAPI uses 'articles'
+                    const response = await fetch(fetchUrl);
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.results) articles = data.results;
+                        else if (data.data) articles = data.data;
+                        else if (data.articles) articles = data.articles;
+                    }
+                }
+            } catch (err) {
+                console.error("Error fetching news:", err);
             }
         }
 
