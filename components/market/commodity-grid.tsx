@@ -1,6 +1,6 @@
 "use client"
 
-import { getCropEmoji, translateCropName } from "@/lib/translations"
+import { getCropEmoji, translateCropName, t } from "@/lib/translations"
 import { motion } from "framer-motion"
 
 interface CommodityGridProps {
@@ -33,7 +33,7 @@ export default function CommodityGrid({
     return (
         <div className="mt-8 space-y-4">
             <h3 className="text-lg font-bold text-gray-800 dark:text-gray-200 ml-1">
-                Select Crop
+                {t('selectCrop', selectedLanguage)}
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">

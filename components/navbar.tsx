@@ -112,7 +112,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay and Drawer */}
+      {/* Mobile Menu Overlay and Dropdown */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
@@ -122,32 +122,38 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              className="fixed inset-0 top-16 bg-black/20 backdrop-blur-sm z-40 md:hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             />
 
-            {/* Sliding Menu */}
+            {/* Top-Down Menu */}
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-64 bg-white dark:bg-slate-950 shadow-2xl z-50 md:hidden"
+              initial={{ opacity: 0, y: -20, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: -20, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="fixed top-16 left-0 right-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-xl z-50 md:hidden overflow-hidden"
             >
-              <div className="flex flex-col h-full pt-20 px-4">
+              <div className="flex flex-col p-4 space-y-2">
                 {navItems.map((item, index) => (
                   <motion.button
                     key={item.id}
-                    initial={{ opacity: 0, x: 20 }}
+                    initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
+                    transition={{ delay: index * 0.05 + 0.1 }}
                     onClick={() => handleMobileNavigate(item.id)}
-                    className={`w-full text-left px-4 py-4 rounded-lg text-base font-medium transition-colors mb-2 ${currentPage === item.id
-                      ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                    className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-all duration-200 flex items-center justify-between group ${currentPage === item.id
+                        ? "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50"
                       }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {currentPage === item.id && (
+                      <motion.div
+                        layoutId="activeIndicator"
+                        className="w-1.5 h-1.5 rounded-full bg-green-500"
+                      />
+                    )}
                   </motion.button>
                 ))}
               </div>

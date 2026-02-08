@@ -7,13 +7,14 @@ import MarketHeader from "@/components/market/market-header"
 import MarketStats from "@/components/market/market-stats"
 import CommodityGrid from "@/components/market/commodity-grid"
 import CropPriceDetails from "@/components/market/crop-price-details"
-import { getCropsForMarket, getPriceForCrop, type MarketPrice } from "@/lib/market-api"
+import WelcomeCard from "@/components/market/welcome-card"
+import { getCropsForMarket, getPriceForCrop, getAllPricesForMarket, type MarketPrice } from "@/lib/market-api"
 import { LANGUAGES, t } from "@/lib/translations"
 import { Loader2 } from "lucide-react"
 
 export default function MarketYardPage() {
     const router = useRouter()
-    const [selectedLanguage, setSelectedLanguage] = useState('gu') // Default to Gujarati as per reference
+    const [selectedLanguage, setSelectedLanguage] = useState('en') // Default to English as per request
     const [selectedState, setSelectedState] = useState('') // Default to Empty
     const [selectedDistrict, setSelectedDistrict] = useState('')
     const [selectedMarket, setSelectedMarket] = useState('')
@@ -32,53 +33,40 @@ export default function MarketYardPage() {
         router.push(`/?page=${page}`)
     }
 
-    // Load crops when market is selected
+    // Load all market data when market is selected
     useEffect(() => {
         if (selectedState && selectedDistrict && selectedMarket) {
-            loadCrops()
-            setMarketPrices([])
+            loadMarketData()
             setSelectedCrop('')
             setSelectedCropPrice(null)
         } else {
             setAvailableCrops([])
+            setMarketPrices([])
         }
     }, [selectedState, selectedDistrict, selectedMarket])
 
-    // Load prices for top crops when crops are loaded
-    useEffect(() => {
-        if (availableCrops.length > 0 && selectedState && selectedDistrict && selectedMarket) {
-            loadInitialPrices()
-        }
-    }, [availableCrops, selectedState, selectedDistrict, selectedMarket])
-
-    const loadCrops = async () => {
+    const loadMarketData = async () => {
         setIsLoadingCrops(true)
+        setIsLoadingPrices(true)
         try {
-            const crops = await getCropsForMarket(selectedState, selectedDistrict, selectedMarket)
-            setAvailableCrops(crops)
+            // Fetch all prices in one go
+            const allPrices = await getAllPricesForMarket(selectedState, selectedDistrict, selectedMarket)
+
+            // Sort by Modal Price Descending to get Top Prices
+            const sortedPrices = [...allPrices].sort((a, b) => b.modalPrice - a.modalPrice)
+
+            // Top 7 for ticker
+            setMarketPrices(sortedPrices.slice(0, 7))
+
+            // Available crops list (sorted alphabetically)
+            const crops = allPrices.map(p => p.commodity).sort()
+            setAvailableCrops(crops.length > 0 ? crops : [])
         } catch (err) {
-            console.error('Error loading crops:', err)
+            console.error('Error loading market data:', err)
             setAvailableCrops([])
+            setMarketPrices([])
         } finally {
             setIsLoadingCrops(false)
-        }
-    }
-
-    const loadInitialPrices = async () => {
-        setIsLoadingPrices(true)
-        // Fetch prices for first 7 crops to show "Today's Prices"
-        const cropsToFetch = availableCrops.slice(0, 7)
-        const prices: MarketPrice[] = []
-
-        try {
-            for (const crop of cropsToFetch) {
-                const price = await getPriceForCrop(selectedState, selectedDistrict, selectedMarket, crop)
-                if (price) prices.push(price)
-            }
-            setMarketPrices(prices)
-        } catch (err) {
-            console.error('Error loading prices:', err)
-        } finally {
             setIsLoadingPrices(false)
         }
     }
@@ -92,27 +80,25 @@ export default function MarketYardPage() {
             behavior: 'smooth'
         })
 
-        // Find if we already have the price
-        const existingPrice = marketPrices.find(p => p.commodity === crop)
-        if (existingPrice) {
-            setSelectedCropPrice(existingPrice)
-        } else {
-            // Reset price to null while loading new data
-            setSelectedCropPrice(null)
+        // Check if we already have the price in our full list?
+        // getAllPricesForMarket caches data, so calling getPriceForCrop is likely fast/cached too
+        // But we can also look it up from a state if we kept allPrices.
+        // For simplicity and consistency with existing API, let's just call getPriceForCrop
+        // It will hit the cache we just populated in getAllPricesForMarket.
 
-            // Fetch if not available
-            setIsLoadingPrices(true)
-            try {
-                const price = await getPriceForCrop(selectedState, selectedDistrict, selectedMarket, crop)
-                if (price) {
-                    setSelectedCropPrice(price)
-                    // Don't add to the main list anymore, to keep "Top 5" static
-                }
-            } catch (err) {
-                console.error('Error fetching single crop price:', err)
-            } finally {
-                setIsLoadingPrices(false)
+        setIsLoadingPrices(true)
+        try {
+            const price = await getPriceForCrop(selectedState, selectedDistrict, selectedMarket, crop)
+            if (price) {
+                setSelectedCropPrice(price)
+            } else {
+                setSelectedCropPrice(null)
             }
+        } catch (err) {
+            console.error('Error fetching single crop price:', err)
+            setSelectedCropPrice(null)
+        } finally {
+            setIsLoadingPrices(false)
         }
     }
 
@@ -186,12 +172,26 @@ export default function MarketYardPage() {
                                 </button>
                             </div>
                         ) : (
-                            /* Prices List */
-                            <MarketStats
-                                prices={marketPrices}
-                                loading={isLoadingPrices && marketPrices.length === 0}
-                                selectedLanguage={selectedLanguage}
-                            />
+                            /* Prices List or No Data */
+                            marketPrices.length > 0 || isLoadingPrices ? (
+                                <MarketStats
+                                    prices={marketPrices}
+                                    loading={isLoadingPrices && marketPrices.length === 0}
+                                    selectedLanguage={selectedLanguage}
+                                />
+                            ) : (
+                                <div className="w-full bg-white dark:bg-gray-800 rounded-2xl border border-dashed border-gray-200 dark:border-gray-700 p-12 text-center animate-in fade-in zoom-in-95 duration-500">
+                                    <div className="w-20 h-20 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <span className="text-4xl text-green-600 dark:text-green-400">📉</span>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                                        {t('noDataAvailable', selectedLanguage)}
+                                    </h3>
+                                    <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto text-sm">
+                                        {/* We can leave this empty or add a generic 'Please try another market' if needed */}
+                                    </p>
+                                </div>
+                            )
                         )}
 
                         {/* Crop Grid - Always Visible */}
@@ -205,32 +205,7 @@ export default function MarketYardPage() {
                     </div>
                 ) : (
                     /* Empty State / Prompt */
-                    <div className="w-full max-w-2xl mx-auto text-center py-20 px-6">
-                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-8 rounded-2xl border border-green-100 dark:border-green-900/30 shadow-sm relative overflow-hidden">
-                            {/* Decorative elements */}
-                            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 bg-green-200 dark:bg-green-800 rounded-full opacity-20 blur-3xl"></div>
-                            <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 bg-emerald-200 dark:bg-emerald-800 rounded-full opacity-20 blur-3xl"></div>
-
-                            <div className="relative z-10">
-                                <div className="w-20 h-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm mx-auto flex items-center justify-center mb-6 transform -rotate-3 transition-transform hover:rotate-0 duration-500">
-                                    <span className="text-4xl">🌾</span>
-                                </div>
-
-                                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                                    {t('welcomeTitle', selectedLanguage)}
-                                </h3>
-
-                                <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
-                                    {t('welcomeDesc', selectedLanguage)}
-                                </p>
-
-                                <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-lg text-sm font-medium text-green-700 dark:text-green-400 border border-green-100 dark:border-green-900/30 shadow-sm">
-                                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                                    {t('liveData', selectedLanguage)}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <WelcomeCard selectedLanguage={selectedLanguage} />
                 )}
             </main>
         </div>
