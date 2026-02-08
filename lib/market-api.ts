@@ -120,9 +120,8 @@ export async function getAllPricesForMarket(
 
         if (!records || records.length === 0) {
             console.warn(`[getAllPricesForMarket] No records found for ${market} after all strategies`)
-            // CACHE EMPTY RESULT to prevent 429 loops
-            // Cache for shorter duration (e.g. 1 hour) for empty results in case data comes later
-            saveToCache(cacheKey, [])
+            // Do NOT cache empty results to prevent stuck "No Data" states during debugging or API issues
+            // saveToCache(cacheKey, [])
             return []
         }
 

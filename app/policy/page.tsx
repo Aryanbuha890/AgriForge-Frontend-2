@@ -66,7 +66,7 @@ export default function PolicyPage() {
 
                             <div className="space-y-6 text-gray-600 dark:text-gray-300 leading-relaxed">
                                 <p>
-                                    At AgriForge AI, we are committed to protecting the privacy and security of our users—farmers, traders, and agricultural stakeholders. This Privacy Policy outlines how we collect, use, and safeguard your information.
+                                    At AgriForge AI, we are committed to protecting the privacy and security of our users like farmers, traders, and agricultural stakeholders. This Privacy Policy outlines how we collect, use, and safeguard your information.
                                 </p>
 
                                 <div className="space-y-4">
