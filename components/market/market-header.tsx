@@ -1,13 +1,13 @@
 "use client"
 
-import { Search, MapPin, Building2, Home } from "lucide-react"
+import { Search, MapPin, Building2, Home, ChevronDown } from "lucide-react"
 import { motion } from "framer-motion"
 import {
     getAllStates,
     getDistrictsForState,
     getMarketsForDistrict
 } from "@/lib/indian-markets-data"
-import { LANGUAGES, translateStateName, translateDistrictName, t } from "@/lib/translations"
+import { LANGUAGES, translateStateName, translateDistrictName, translateMarketName, t } from "@/lib/translations"
 
 interface MarketHeaderProps {
     selectedState: string
@@ -59,6 +59,7 @@ export default function MarketHeader({
                             ))}
                         </select>
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-200 pointer-events-none" />
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white pointer-events-none" />
                     </div>
 
                     {/* District Selector */}
@@ -81,6 +82,7 @@ export default function MarketHeader({
                                 ))}
                             </select>
                             <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-200 pointer-events-none" />
+                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white pointer-events-none" />
                         </motion.div>
                     )}
 
@@ -99,14 +101,16 @@ export default function MarketHeader({
                                 <option value="">{t('selectMarket', selectedLanguage)}</option>
                                 {markets.map(market => (
                                     <option key={market} value={market} className="text-gray-900 bg-white">
-                                        {market}
+                                        {translateMarketName(market, selectedLanguage)}
                                     </option>
                                 ))}
                             </select>
                             <Home className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-200 pointer-events-none" />
+                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white pointer-events-none" />
                         </motion.div>
-                    )}
-                </div>
+                    )
+                    }
+                </div >
 
                 <div className="flex items-center gap-3">
                     {/* Language Selector - Now Inline */}
@@ -123,25 +127,27 @@ export default function MarketHeader({
                     </div>
                 </div>
 
-            </div>
+            </div >
 
             {/* Title & Search Row */}
-            {selectedMarket && (
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex flex-col gap-4"
-                >
-                    <div className="flex items-center gap-2 text-green-800 dark:text-green-400">
-                        <MapPin className="w-5 h-5 fill-current" />
-                        <h2 className="text-xl font-bold">
-                            {selectedMarket.endsWith('Market Yard') ? selectedMarket : `${selectedMarket} Market Yard`}
-                        </h2>
-                    </div>
+            {
+                selectedMarket && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex flex-col gap-4"
+                    >
+                        <div className="flex items-center gap-2 text-green-800 dark:text-green-400">
+                            <MapPin className="w-5 h-5 fill-current" />
+                            <h2 className="text-xl font-bold">
+                                {translateMarketName(selectedMarket, selectedLanguage)}
+                            </h2>
+                        </div>
 
 
-                </motion.div>
-            )}
-        </div>
+                    </motion.div>
+                )
+            }
+        </div >
     )
 }

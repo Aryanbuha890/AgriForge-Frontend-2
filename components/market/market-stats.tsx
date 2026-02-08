@@ -1,7 +1,7 @@
 "use client"
 
 import { MarketPrice } from "@/lib/market-api"
-import { getCropEmoji, translateCropName } from "@/lib/translations"
+import { getCropEmoji, translateCropName, t } from "@/lib/translations"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 
 interface MarketStatsProps {
@@ -38,7 +38,7 @@ export default function MarketStats({ prices, loading, selectedLanguage }: Marke
             <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-5 h-5 text-green-600" />
                 <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200">
-                    Today's Market Prices
+                    {t('topMarketPrices', selectedLanguage)}
                 </h3>
             </div>
 
