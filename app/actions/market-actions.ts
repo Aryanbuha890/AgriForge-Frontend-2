@@ -27,16 +27,20 @@ export async function fetchCropsFromAPI(state: string, district: string, market:
             params.append('filters[market]', market)
         }
 
+        const debugUrl = `${API_BASE_URL}?${params.toString().replace(apiKey, '***')}`
+        console.log(`[fetchCropsFromAPI] Requesting: ${debugUrl}`)
+
         const response = await fetch(`${API_BASE_URL}?${params}`, {
             next: { revalidate: 3600 } // Cache API response for 1 hour on server
         })
 
         if (!response.ok) {
-            console.error('Server API request failed:', response.status, response.statusText)
+            console.error(`[fetchCropsFromAPI] Request failed: ${response.status} ${response.statusText}`)
             return null
         }
 
         const data = await response.json()
+        console.log(`[fetchCropsFromAPI] Success: ${data.records ? data.records.length : 0} records found`)
         return data.records || []
     } catch (error) {
         console.error('Server Action Error (fetchCrops):', error)
