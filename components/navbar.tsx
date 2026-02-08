@@ -18,6 +18,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     { id: "assistant", label: "Assistant" },
     { id: "diagnosis", label: "Diagnosis" },
     { id: "market-yard", label: "Market Yard" },
+    { id: "news", label: "Farmer News" },
     { id: "features", label: "Features" },
     { id: "about", label: "About" },
     { id: "contact", label: "Contact" },
@@ -143,8 +144,8 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                     transition={{ delay: index * 0.05 + 0.1 }}
                     onClick={() => handleMobileNavigate(item.id)}
                     className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-all duration-200 flex items-center justify-between group ${currentPage === item.id
-                        ? "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50"
+                      ? "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50"
                       }`}
                   >
                     <span>{item.label}</span>

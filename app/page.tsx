@@ -21,6 +21,8 @@ function AppContent() {
   const handleNavigate = (page: string) => {
     if (page === "market-yard") {
       router.push("/market-yard")
+    } else if (page === "news") {
+      router.push("/news")
     } else {
       setCurrentPage(page)
     }
@@ -31,6 +33,8 @@ function AppContent() {
     if (pageParam) {
       if (pageParam === "market-yard") {
         router.push("/market-yard")
+      } else if (pageParam === "news") {
+        router.push("/news")
       } else {
         setCurrentPage(pageParam)
       }
