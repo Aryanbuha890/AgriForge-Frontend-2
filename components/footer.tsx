@@ -132,7 +132,7 @@ export default function Footer() {
                 Privacy
               </a>
               <a href="/policy#terms" className="text-green-100 hover:text-white transition">
-                Terms and conditions
+                Terms & Conditions
               </a>
             </div>
           </div>
