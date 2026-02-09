@@ -4,8 +4,6 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { Calendar, Globe, ExternalLink } from "lucide-react"
 import { NewsArticle, SupportedLanguage, UI_TRANSLATIONS } from "@/lib/news-service"
-import { formatDistanceToNow } from "date-fns" // Assuming date-fns is available, if not I'll use native Date
-// actually, I'll use native Date to keep dependencies minimal unless I check package.json
 
 interface NewsCardProps {
     article: NewsArticle

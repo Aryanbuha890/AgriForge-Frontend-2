@@ -30,10 +30,6 @@ export default function MarketYardPage() {
     // Handle navigation from Navbar
     const handleNavigate = (page: string) => {
         if (page === 'market-yard') return
-        if (page === 'news') {
-            router.push('/news')
-            return
-        }
         router.push(`/?page=${page}`)
     }
 
