@@ -37,8 +37,6 @@ export const LANGUAGES: { code: SupportedLanguage; name: string; localName: stri
     { code: 'or', name: 'Odia', localName: 'ଓଡ଼ିଆ' },
 ]
 
-const API_KEY = process.env.NEXT_PUBLIC_NEWS_API_KEY;
-
 // --- UI TRANSLATIONS ---
 export const UI_TRANSLATIONS: Record<SupportedLanguage, { readMore: string; readFull: string; share: string; close: string; loading: string; noNews: string }> = {
     en: { readMore: "Read More", readFull: "Read Full Article", share: "Share", close: "Close", loading: "Loading...", noNews: "No news found" },
@@ -53,330 +51,70 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, { readMore: string; read
     or: { readMore: "ଅଧିକ ପଢନ୍ତୁ", readFull: "ସମ୍ପୂର୍ଣ୍ଣ ଲେଖା ପଢନ୍ତୁ", share: "ସେୟାର କରନ୍ତୁ", close: "ବନ୍ଦ କରନ୍ତୁ", loading: "ଲୋଡ୍ ହେଉଛି ...", noNews: "କୌଣସି ଖବର ମିଳିଲା ନାହିଁ" },
 };
 
-// --- STRICT FILTERING CONFIG ---
-
-// 1. Mandatory Include Keywords (at least one must be present in title/desc)
-const AGRICULTURE_KEYWORDS = [
-    'agriculture', 'farming', 'farmer', 'krishi', 'kisan', 'crop', 'harvest', 'irrigation',
-    'fertilizer', 'pesticide', 'monsoon', 'rural', 'agritech', 'livestock', 'dairy',
-    'horticulture', 'mandi', 'msp', 'yield', 'sowing', 'seed', 'soil', 'tractor',
-    'organic', 'hydroponics', 'greenhouse', 'aquaculture', 'poultry', 'fishery', 'cotton',
-    'sugarcane', 'wheat', 'rice', 'paddy', 'maize', 'pulse', 'oilseed', 'soybean', 'mustard',
-    'onion', 'potato', 'tomato', 'vegetable', 'fruit', 'fpo', 'nabard', 'icar', 'apmc'
+// --- MANUAL NEWS DATA ---
+// Insert your news articles here. 
+// You can copy-paste this block to add more articles.
+const MANUAL_NEWS_DATA: NewsArticle[] = [
+    {
+        source: { id: "manual", name: "Agri Ministry" },
+        author: "Govt of India",
+        title: "Record Wheat Production Expected in 2026 Rabi Season",
+        description: "The Ministry of Agriculture predicts a bumper harvest for wheat this year, driven by favorable weather conditions and increased sowing area across Punjab and Haryana.",
+        url: "https://agricoop.nic.in",
+        urlToImage: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800",
+        publishedAt: new Date().toISOString(),
+        content: "Farmers across North India are expecting a record yield due to optimal temperatures and timely rains during the growing season. The government has also announced improved MSP procurement centers to facilitate smooth selling for farmers."
+    },
+    {
+        source: { id: "manual", name: "Kisan News" },
+        author: "Editorial Team",
+        title: "New Subsidy Announced for Solar Water Pumps",
+        description: "Under the PM-KUSUM scheme, the subsidy component has been increased to encourage green energy adoption in irrigation.",
+        url: "https://pmkusum.mnre.gov.in",
+        urlToImage: "https://images.unsplash.com/photo-1622383563227-044011358d16?auto=format&fit=crop&q=80&w=800",
+        publishedAt: new Date(Date.now() - 86400000).toISOString(),
+        content: "The adoption of solar pumps is set to rise with the new subsidy announcement. Farmers can now avail up to 60% subsidy on solar pump installations, reducing their dependency on diesel and grid electricity."
+    },
+    {
+        source: { id: "manual", name: "Weather Bureau" },
+        author: "IMD",
+        title: "Monsoon Forecast: Normal Rainfall Predicted for Kharif 2026",
+        description: "The Indian Meteorological Department has released its long-range forecast, predicting a normal monsoon which is good news for Kharif crops.",
+        url: "https://mausam.imd.gov.in",
+        urlToImage: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&q=80&w=800",
+        publishedAt: new Date(Date.now() - 172800000).toISOString(),
+        content: "IMD Director General stated that El Nino conditions have neutralized, paving the way for a robust monsoon season. This is expected to boost paddy and pulses production significantly."
+    },
+    {
+        source: { id: "manual", name: "AgriTech Daily" },
+        author: "Tech Desk",
+        title: "Drone Technology Revolutionizing Pesticide Spraying",
+        description: "More Indian startups are entering the agri-drone space, making precision farming accessible to smallholder farmers.",
+        url: "https://example.com/drone-tech",
+        urlToImage: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=800",
+        publishedAt: new Date(Date.now() - 250000000).toISOString(),
+        content: "Drones are saving time and health of farmers by automating pesticide spraying. This technology ensures even distribution of chemicals and reduces the risk of exposure for farm laborers."
+    },
+    {
+        source: { id: "manual", name: "Organic India" },
+        author: "S. Gupta",
+        title: "Demand for Organic Vegetables Surges in Urban Metros",
+        description: "Health-conscious consumers in cities like Mumbai and Bangalore are driving a massive demand for organic produce.",
+        url: "https://example.com/organic",
+        urlToImage: "https://images.unsplash.com/photo-1615485925763-867862f4e040?auto=format&fit=crop&q=80&w=800",
+        publishedAt: new Date(Date.now() - 350000000).toISOString(),
+        content: "Farmers switching to organic farming are seeing better returns as market prices for chemical-free vegetables have risen by 40% in the last quarter."
+    }
 ];
 
-// 2. Strict Exclude Keywords (if any present, discard article)
-const EXCLUDED_KEYWORDS = [
-    'cricket', 'bollywood', 'movie', 'film', 'actor', 'actress', 'horoscope', 'zodiac',
-    'astrology', 'feng shui', 'entertainment', 'celebrity', 'fashion', 'lifestyle',
-    'gadget', 'review', 'mobile', 'smartphone', 'laptop', 'gaming', 'match', 'score',
-    'ipl', 'world cup', 'election', 'politics', 'murder', 'crime', 'accident', 'stock market',
-    'shares', 'nifty', 'sensex', 'bank', 'loan', 'credit card', 'insurance', 'mutual fund',
-    'ipo', 'crypto', 'bitcoin', 'blockchain', 'startup', 'funding', 'investment', 'ancient', 'archaeology',
-    'quiz', 'upsc', 'exam'
-];
-
-// Helper to strictly check relevance
-function isRelevantArticle(article: NewsArticle): boolean {
-    const text = `${article.title} ${article.description || ''}`.toLowerCase();
-
-    // Safety check for very short content
-    if (text.length < 20) return false;
-
-    // Must NOT contain excluded keywords
-    const hasExcludedKeyword = EXCLUDED_KEYWORDS.some(keyword => text.includes(keyword));
-    if (hasExcludedKeyword) return false;
-
-    // Must contain at least one agriculture keyword
-    const hasAgriKeyword = AGRICULTURE_KEYWORDS.some(keyword => text.includes(keyword));
-    if (!hasAgriKeyword) return false;
-
-    return true;
-}
-
-// Helper to construct API query string
-function getQueryString(): string {
-    // Core keywords OR'd together
-    const core = '(agriculture OR farming OR kisan OR krishi OR "rural india")';
-    // Essential context
-    const context = 'AND (india OR indian OR "in india")';
-    // Exclusions
-    const exclusions = 'NOT (cricket OR bollywood OR movie OR horoscope OR "stock market" OR ipo OR election OR politics OR ancient OR archaeology)';
-
-    return `${core} ${context} ${exclusions}`;
-}
-
+// Simplified fetch function that returns manual data
 export async function fetchAgricultureNews(language: SupportedLanguage): Promise<NewsArticle[]> {
-    // Base cache keys
-    const cacheKey = `news_${language}_in_agriculture_v10_full_translation`;
-    const englishCacheKey = `news_en_in_agriculture_v10_full_translation`;
+    // Simulate network delay for realistic UI feeling
+    await new Promise(resolve => setTimeout(resolve, 500));
 
-    // 1. Check direct cache first
-    const cachedData = getFromCache(cacheKey);
-    if (cachedData) {
-        console.log(`[NewsService] Returning cached data for ${language}`);
-        return cachedData;
-    }
-
-    if (!API_KEY) {
-        console.warn("News API Key is missing. Returning mock data.");
-        await new Promise(resolve => setTimeout(resolve, 800));
-        return getMockNews(language);
-    }
-
-    try {
-        let articles: any[] = [];
-        let sourceIsEnglishCache = false;
-
-        // 2. Optimization: If language is NOT English, check if we have fresh English news cached.
-        // This ensures 100% consistency (same source articles) and saves an API call.
-        if (language !== 'en') {
-            const cachedEnglish = getFromCache(englishCacheKey);
-            if (cachedEnglish) {
-                console.log(`[NewsService] Using cached English news as source for ${language} translation`);
-                // Use these articles as the base for translation
-                // Deep copy to avoid mutating cache
-                articles = JSON.parse(JSON.stringify(cachedEnglish));
-                sourceIsEnglishCache = true;
-            }
-        }
-
-        // 3. If no cached English source, fetch from API
-        if (!sourceIsEnglishCache) {
-            let fetchUrl: string;
-            const queryString = getQueryString();
-
-            if (API_KEY.startsWith('api_live_')) {
-                // APITube Implementation
-                // ALWAYS fetch English news to ensure consistent content for translation
-                const params = new URLSearchParams({
-                    api_key: API_KEY,
-                    q: queryString,
-                    'country.code': 'in',
-                    'language.code': 'en', // FORCE English
-                    limit: '25'
-                });
-                fetchUrl = `https://api.apitube.io/v1/news/everything?${params.toString()}`;
-                console.log(`[NewsService] Fetching from APITube: ${fetchUrl.replace(API_KEY, '***')}`);
-            } else {
-                // NewsAPI.org Implementation
-                // ALWAYS fetch English news
-                const params = new URLSearchParams({
-                    apiKey: API_KEY,
-                    q: queryString,
-                    language: 'en', // FORCE English
-                    sortBy: 'publishedAt',
-                    pageSize: '25'
-                });
-                fetchUrl = `https://newsapi.org/v2/everything?${params.toString()}`;
-                console.log(`[NewsService] Fetching from NewsAPI.org: ${fetchUrl.replace(API_KEY, '***')}`);
-            }
-
-            const response = await fetch(fetchUrl);
-
-            if (!response.ok) {
-                const errorText = await response.text();
-                console.error(`[NewsService] API Error (${response.status}):`, errorText);
-                throw new Error(`API Error: ${response.status} - ${errorText.substring(0, 100)}`);
-            }
-
-            const data = await response.json();
-
-            // Handle response structure differences
-            if (data.results) {
-                articles = data.results; // APITube often uses 'results'
-            } else if (data.data) {
-                articles = data.data; // Some endpoints use 'data'
-            } else if (data.articles) {
-                articles = data.articles; // NewsAPI uses 'articles'
-            }
-        }
-
-        // Normalize (Only needed if fetched from API, but safe to run again on normalized data if structure matches)
-        // If source was cache, articles are already NewsArticle[], so map handles it if we are careful.
-        // Actually, if sourceIsEnglishCache, articles ARE NewsArticle[].
-        // If from API, they are raw.
-
-        let normalizedArticles: NewsArticle[];
-
-        if (sourceIsEnglishCache) {
-            normalizedArticles = articles as NewsArticle[];
-        } else {
-            normalizedArticles = articles.map((item: any) => ({
-                source: {
-                    id: item.source?.id || null,
-                    name: item.source?.name || item.source_domain || 'Unknown Source'
-                },
-                author: item.author || null,
-                title: item.title,
-                description: item.description || item.summary || '',
-                url: item.url || item.link,
-                urlToImage: item.urlToImage || item.image_url || item.image || null,
-                publishedAt: item.publishedAt || item.published_at || new Date().toISOString(),
-                content: item.content || item.body || null
-            }));
-        }
-
-        // STRICT FILTERING
-        const validArticles = normalizedArticles.filter((a: NewsArticle) => {
-            // Basic validity check
-            if (!a.title || !a.url || a.title === '[Removed]') return false;
-
-            // Strict Keyword Filtering (ONLY for English)
-            // But since we are now fetching ONLY English (or fallback), we apply strict filtering always.
-            return isRelevantArticle(a);
-        });
-
-        console.log(`[NewsService] Filtered ${articles.length} articles down to ${validArticles.length} relevant items.`);
-
-        // --- OPTIMIZATION: SAVE ENGLISH SOURCE ---
-        // If we fetched fresh English data from API (because we didn't have it in cache),
-        // save it to the English cache now. This ensures that if the user switches to English 
-        // or another language later, we have the source ready.
-        if (!sourceIsEnglishCache && language !== 'en') {
-            saveToCache(englishCacheKey, validArticles);
-            console.log(`[NewsService] Background: Saved fresh fetched English news to English cache.`);
-        }
-
-        // --- TRANSLATION LOGIC ---
-        // If requested language is NOT English, we must translate the valid English articles.
-        if (language !== 'en') {
-            try {
-                // 1. Prepare texts for bulk translation
-                // We truncate content to avoid huge payloads, as NewsAPI content is usually a preview anyway.
-                const titles = validArticles.map(a => a.title);
-                const descriptions = validArticles.map(a => a.description || '');
-                const contents = validArticles.map(a => a.content || '');
-
-                // 2. Call our internal API route
-                // We use Promise.all to fetch all in parallel
-                const [translatedTitlesRes, translatedDescriptionsRes, translatedContentsRes] = await Promise.all([
-                    fetch('/api/translate', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text: titles, to: language })
-                    }),
-                    fetch('/api/translate', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text: descriptions, to: language })
-                    }),
-                    fetch('/api/translate', { // New: Translate Content
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text: contents, to: language })
-                    })
-                ]);
-
-                if (translatedTitlesRes.ok && translatedDescriptionsRes.ok && translatedContentsRes.ok) {
-                    const translatedTitles = await translatedTitlesRes.json();
-                    const translatedDescriptions = await translatedDescriptionsRes.json();
-                    const translatedContents = await translatedContentsRes.json();
-
-                    // 3. Map back to articles
-                    const titleTexts = translatedTitles.translatedText;
-                    const descTexts = translatedDescriptions.translatedText;
-                    const contentTexts = translatedContents.translatedText;
-
-                    if (Array.isArray(titleTexts) && Array.isArray(descTexts)) {
-                        validArticles.forEach((article, index) => {
-                            if (titleTexts[index]) article.title = titleTexts[index];
-                            if (descTexts[index]) article.description = descTexts[index];
-                            if (contentTexts && contentTexts[index]) article.content = contentTexts[index];
-                        });
-                        console.log(`[NewsService] Successfully translated ${validArticles.length} articles to ${language}`);
-                    }
-                } else {
-                    console.warn('[NewsService] Translation API returned error, showing English fallback.');
-                }
-            } catch (err) {
-                console.error('[NewsService] Translation failed:', err);
-                // Fallback: Return English articles as is (better than nothing)
-            }
-        }
-
-        saveToCache(cacheKey, validArticles);
-        return validArticles;
-
-    } catch (error) {
-        console.error("[NewsService] Error:", error);
-        // Fallback to mock data on API error to keep UI working
-        console.warn("Falling back to mock data due to API error");
-        return getMockNews(language);
-    }
+    // In a manual setup, we might simply return the same list for all languages,
+    // OR we could potentially have different lists for different languages if you manually add them.
+    // For now, returning the English list for everyone.
+    return MANUAL_NEWS_DATA;
 }
 
-
-// --- Cache Utils ---
-const CACHE_DURATION = 30 * 60 * 1000; // 30 minutes
-
-function getFromCache(key: string): NewsArticle[] | null {
-    if (typeof window === 'undefined') return null;
-    const item = localStorage.getItem(key);
-    if (!item) return null;
-
-    try {
-        const { data, timestamp } = JSON.parse(item);
-        if (Date.now() - timestamp > CACHE_DURATION) {
-            localStorage.removeItem(key);
-            return null;
-        }
-        return data;
-    } catch {
-        return null;
-    }
-}
-
-function saveToCache(key: string, data: NewsArticle[]) {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem(key, JSON.stringify({
-        data,
-        timestamp: Date.now()
-    }));
-}
-
-// --- Mock Data ---
-function getMockNews(lang: string): NewsArticle[] {
-    return [
-        {
-            source: { id: "mock", name: "Agri Ministry" },
-            author: "Govt of India",
-            title: "Record Wheat Production Expected in 2026 Rabi Season",
-            description: "The Ministry of Agriculture predicts a bumper harvest for wheat this year, driven by favorable weather conditions and increased sowing area across Punjab and Haryana.",
-            url: "https://agricoop.nic.in",
-            urlToImage: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800",
-            publishedAt: new Date().toISOString(),
-            content: "Farmers across North India are expecting a record yield..."
-        },
-        {
-            source: { id: "mock", name: "Kisan News" },
-            author: "Editorial Team",
-            title: "New Subsidy Announced for Solar Water Pumps",
-            description: "Under the PM-KUSUM scheme, the subsidy component has been increased to encourage green energy adoption in irrigation.",
-            url: "https://pmkusum.mnre.gov.in",
-            urlToImage: "https://images.unsplash.com/photo-1622383563227-044011358d16?auto=format&fit=crop&q=80&w=800",
-            publishedAt: new Date(Date.now() - 86400000).toISOString(),
-            content: "The adoption of solar pumps is set to rise..."
-        },
-        {
-            source: { id: "mock", name: "Weather Bureau" },
-            author: "IMD",
-            title: "Monsoon Forecast: Normal Rainfall Predicted for Kharif 2026",
-            description: "The Indian Meteorological Department has released its long-range forecast, predicting a normal monsoon which is good news for Kharif crops.",
-            url: "https://mausam.imd.gov.in",
-            urlToImage: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&q=80&w=800",
-            publishedAt: new Date(Date.now() - 172800000).toISOString(),
-            content: "IMD Director General stated that El Nino conditions have neutralized..."
-        },
-        {
-            source: { id: "mock", name: "AgriTech Daily" },
-            author: "Tech Desk",
-            title: "Drone Technology Revolutionizing Pesticide Spraying",
-            description: "More Indian startups are entering the agri-drone space, making precision farming accessible to smallholder farmers.",
-            url: "https://example.com/drone-tech",
-            urlToImage: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=800",
-            publishedAt: new Date(Date.now() - 250000000).toISOString(),
-            content: "Drones are saving time and health of farmers..."
-        }
-    ];
-}
