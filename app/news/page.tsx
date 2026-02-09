@@ -10,6 +10,9 @@ import { NewsDetailModal } from "@/components/news/news-detail-modal"
 import { fetchAgricultureNews, NewsArticle, SupportedLanguage } from "@/lib/news-service"
 import { Loader2, AlertCircle, RefreshCw, Globe } from "lucide-react"
 
+
+import { TopNewsCarousel } from "@/components/news/top-news-carousel"
+
 export default function NewsPage() {
     const router = useRouter()
     const [news, setNews] = useState<NewsArticle[]>([])
@@ -52,12 +55,20 @@ export default function NewsPage() {
         setIsModalOpen(true)
     }
 
+    const topNews = news.filter(a => a.is_top_news)
+    const otherNews = news.filter(a => !a.is_top_news)
+    // If no top news defined, maybe take first 5? For now, purely based on flag.
+    // If no filtered top news but we have news, maybe just show all in grid? 
+    // Let's stick to strict separation for now or fallback if topNews is empty.
+    const displayTopNews = topNews.length > 0 ? topNews : []
+    const displayOtherNews = topNews.length > 0 ? otherNews : news
+
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-slate-950">
             <Navbar currentPage="news" onNavigate={handleNavigate} />
 
             {/* Header */}
-            <div className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-30">
+            <div className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-gray-800 sticky top-16 z-30 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
@@ -76,6 +87,11 @@ export default function NewsPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Top News Carousel (Only show if not loading and has data) */}
+            {!loading && displayTopNews.length > 0 && (
+                <TopNewsCarousel articles={displayTopNews} onArticleClick={handleArticleClick} />
+            )}
 
             {/* Main Content */}
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -117,21 +133,24 @@ export default function NewsPage() {
                         </p>
                     </div>
                 ) : (
-                    <motion.div
-                        layout
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                    >
-                        <AnimatePresence mode="popLayout">
-                            {news.map((article, index) => (
-                                <NewsCard
-                                    key={`${article.url}-${index}`}
-                                    article={article}
-                                    onClick={() => handleArticleClick(article)}
-                                    language={language}
-                                />
-                            ))}
-                        </AnimatePresence>
-                    </motion.div>
+                    <>
+                        {displayTopNews.length > 0 && <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Latest Updates</h2>}
+                        <motion.div
+                            layout
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                        >
+                            <AnimatePresence mode="popLayout">
+                                {displayOtherNews.map((article, index) => (
+                                    <NewsCard
+                                        key={`${article.url}-${index}`}
+                                        article={article}
+                                        onClick={() => handleArticleClick(article)}
+                                        language={language}
+                                    />
+                                ))}
+                            </AnimatePresence>
+                        </motion.div>
+                    </>
                 )}
             </main>
 

@@ -20,6 +20,16 @@ export function NewsCard({ article, onClick, language }: NewsCardProps) {
 
     const t = UI_TRANSLATIONS[language] || UI_TRANSLATIONS.en;
 
+    const handleClick = () => {
+        // If it's an external URL (starts with http), redirect
+        if (article.url && article.url.startsWith('http')) {
+            window.open(article.url, '_blank', 'noopener,noreferrer');
+        } else {
+            // Otherwise open modal
+            onClick();
+        }
+    }
+
     return (
         <motion.div
             layout
@@ -27,10 +37,10 @@ export function NewsCard({ article, onClick, language }: NewsCardProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
             whileHover={{ y: -5 }}
-            onClick={onClick}
+            onClick={handleClick}
             className="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-800 cursor-pointer transition-all duration-300 flex flex-col h-full"
         >
-            {/* Image Section */}
+            {/* Image/Video Section */}
             <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
                 {article.urlToImage ? (
                     <Image
@@ -39,6 +49,16 @@ export function NewsCard({ article, onClick, language }: NewsCardProps) {
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                ) : article.videoUrl ? (
+                    <video
+                        src={article.videoUrl}
+                        className="w-full h-full object-cover"
+                        controls={false}
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
                     />
                 ) : (
                     <div className="flex items-center justify-center h-full text-gray-400 dark:text-gray-600">
