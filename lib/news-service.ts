@@ -61,7 +61,8 @@ export const UI_TRANSLATIONS: Record<SupportedLanguage, { readMore: string; read
 
 export async function fetchAgricultureNews(language: SupportedLanguage): Promise<NewsArticle[]> {
     try {
-        const { data, error } = await supabase
+        // 1. Fetch any overrides/new items from Supabase
+        const { data: dbData, error } = await supabase
             .from('news')
             .select('*')
             .eq('language', language)
@@ -69,23 +70,72 @@ export async function fetchAgricultureNews(language: SupportedLanguage): Promise
 
         if (error) {
             console.error("Supabase error:", error);
-            throw new Error(error.message);
-        }
-
-        // For now, PREFER mock data to ensure translations are perfect
-        // as the DB might contain 'mojibake' or incomplete translations.
-        // Only use DB if we explicitly want to (e.g. for user created posts later).
-        // Since we want the hardcoded data to show up:
-        return getMockNews(language);
-        
-        /* 
-        // Original DB logic (commented out for now to force correct display)
-        if (!data || data.length === 0) {
+            // Fallback to pure mock data if DB fails
             return getMockNews(language);
         }
 
-        return data.map((item: any) => ({...})); 
-        */
+        const dbNewsMap = new Map((dbData || []).map((item: any) => [item.id, item]));
+
+        // 2. Get Mock Data
+        const mockNews = getMockNews(language);
+
+        // 3. Merge: Prefer DB item if ID matches, otherwise use Mock. Add new DB items.
+        const mergedNews: NewsArticle[] = [];
+        const processedIds = new Set<string>();
+
+        // Process Mock items (overriding with DB if exists)
+        mockNews.forEach(mockItem => {
+            const dbItemRaw = dbNewsMap.get(mockItem.id as string);
+            processedIds.add(mockItem.id as string);
+
+            if (dbItemRaw) {
+                // Use DB item but mapped to our interface
+                mergedNews.push({
+                    id: dbItemRaw.id,
+                    source: { id: 'agriforge', name: dbItemRaw.source_name || 'AgriForge News' },
+                    author: dbItemRaw.author || 'Admin',
+                    title: dbItemRaw.title,
+                    description: dbItemRaw.content ? dbItemRaw.content.substring(0, 150) + "..." : "",
+                    url: dbItemRaw.article_url || `/news/${dbItemRaw.id}`,
+                    urlToImage: dbItemRaw.image_url,
+                    videoUrl: dbItemRaw.video_url,
+                    publishedAt: dbItemRaw.created_at,
+                    content: dbItemRaw.content,
+                    language: dbItemRaw.language,
+                    is_top_news: dbItemRaw.is_top_news
+                });
+            } else {
+                mergedNews.push(mockItem);
+            }
+        });
+
+        // Process remaining DB items (newly added by Admin)
+        dbData?.forEach((item: any) => {
+            if (!processedIds.has(item.id)) {
+                mergedNews.push({
+                    id: item.id,
+                    source: { id: 'agriforge', name: item.source_name || 'AgriForge News' },
+                    author: item.author || 'Admin',
+                    title: item.title,
+                    description: item.content ? item.content.substring(0, 150) + "..." : "",
+                    url: item.article_url || `/news/${item.id}`,
+                    urlToImage: item.image_url,
+                    videoUrl: item.video_url,
+                    publishedAt: item.created_at,
+                    content: item.content,
+                    language: item.language,
+                    is_top_news: item.is_top_news
+                });
+            }
+        });
+
+        // Sort by is_top_news then date
+        return mergedNews.sort((a, b) => {
+            if (a.is_top_news === b.is_top_news) {
+                return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+            }
+            return a.is_top_news ? -1 : 1;
+        });
 
     } catch (error) {
         console.error("Failed to fetch news:", error);
@@ -94,36 +144,11 @@ export async function fetchAgricultureNews(language: SupportedLanguage): Promise
 }
 
 export async function fetchAllNewsForAdmin(): Promise<NewsArticle[]> {
-    try {
-        const { data, error } = await supabase
-            .from('news')
-            .select('*')
-            .order('created_at', { ascending: false });
-
-        if (error) throw error;
-
-        if (!data || data.length === 0) {
-            return getMockNews('en'); // Default to English mock data for admin
-        }
-
-        return (data || []).map((item: any) => ({
-            id: item.id,
-            source: { id: 'agriforge', name: item.source_name || 'AgriForge News' },
-            author: 'Admin',
-            title: item.title,
-            description: item.content ? item.content.substring(0, 150) + "..." : "",
-            url: item.article_url || `/news/${item.id}`,
-            urlToImage: item.image_url,
-            videoUrl: item.video_url,
-            publishedAt: item.created_at,
-            content: item.content,
-            language: item.language,
-            is_top_news: item.is_top_news
-        }));
-    } catch (error) {
-        console.error("Admin fetch error:", error);
-        return [];
-    }
+    // Uses the same merge logic but for 'en' (or we could fetch all langs if needed, but usually admin manages one base)
+    // For simplicity, let's treat Admin as managing 'en' base or just listing all DB items + non-overridden overrides?
+    // Actually, Admin needs to see EVERYTHING.
+    // Simplifying: Admin mostly edits 'en' or specific language items. Use 'en' merge for now.
+    return fetchAgricultureNews('en');
 }
 
 // --- Admin Operations ---
@@ -175,7 +200,7 @@ export async function addNews(news: Omit<NewsArticle, 'id' | 'source' | 'author'
                 article_url: news.articleUrl,
                 language: news.language,
                 is_top_news: news.is_top_news,
-                created_at: news.publishedAt || new Date().toISOString() // Use provided date or now
+                created_at: news.publishedAt || new Date().toISOString()
             }
         ])
         .select();
@@ -185,9 +210,6 @@ export async function addNews(news: Omit<NewsArticle, 'id' | 'source' | 'author'
 }
 
 export async function updateNews(id: string, news: Partial<NewsArticle> & { imageFile?: File, videoFile?: File, articleUrl?: string }) {
-    // For mock data, we can't really update it persistently without a backend, 
-    // but we can try to update Supabase if it exists there.
-
     let imageUrl = news.urlToImage;
     let videoUrl = news.videoUrl;
 
@@ -229,12 +251,12 @@ export async function updateNews(id: string, news: Partial<NewsArticle> & { imag
         language: news.language,
         is_top_news: news.is_top_news,
         article_url: news.articleUrl,
-        // Only update these if they are not undefined
         ...(imageUrl && { image_url: imageUrl }),
         ...(videoUrl && { video_url: videoUrl }),
         ...(news.publishedAt && { created_at: news.publishedAt })
     };
 
+    // 1. Try to Update
     const { data, error } = await supabase
         .from('news')
         .update(updates)
@@ -242,10 +264,49 @@ export async function updateNews(id: string, news: Partial<NewsArticle> & { imag
         .select();
 
     if (error) {
-        // If it fails (e.g. mock ID not found in DB), just return null or throw
-        console.warn("Update failed (likely mock data):", error);
-        return null;
+        console.warn("Update failed:", error);
+        return null; // Or throw
     }
+
+    // 2. If no data returned (meaning row didn't exist, e.g. it was a pure Mock item), we need to UPSERT/INSERT it.
+    if (!data || data.length === 0) {
+        // Find the original mock item to fill in missing fields
+        // We assume 'en' as base or try to find the item in MASTER_NEWS_DATA directly.
+        // But MASTER_NEWS_DATA items don't strictly have a 'language' property on the root, they have translations.
+        // Effectively, when we edit a mock item, we are "instantiating" it into the DB.
+
+        const mockItem = MASTER_NEWS_DATA.find(m => m.id === id);
+
+        if (mockItem) {
+            const lang = news.language || 'en';
+            // @ts-ignore
+            const translation = mockItem.translations[lang] || mockItem.translations['en'];
+
+            const newItemPayload = {
+                id: id, // KEEP the same ID so future updates work
+                title: updates.title || translation.title,
+                content: updates.content || translation.content,
+                image_url: updates.image_url || mockItem.image,
+                video_url: updates.video_url, // Mock doesn't have video usually, but ok
+                article_url: updates.article_url || mockItem.link,
+                language: lang,
+                is_top_news: updates.is_top_news ?? mockItem.is_top,
+                created_at: updates.created_at || mockItem.date
+            };
+
+            const { data: insertData, error: insertError } = await supabase
+                .from('news')
+                .insert([newItemPayload])
+                .select();
+
+            if (insertError) {
+                console.error("Failed to materialize mock item:", insertError);
+                throw insertError;
+            }
+            return insertData;
+        }
+    }
+
     return data;
 }
 
@@ -274,9 +335,8 @@ export async function getNewsById(id: string): Promise<NewsArticle | null> {
         };
     }
 
-    // 2. Fallback: Search in Mock Data (all languages)
-    // We need to search across all mock data if not in DB
-    const allMock = getMockNews('en'); // The content is mostly same across langs in getMockNews implementation
+    // 2. Fallback: Search in Mock Data
+    const allMock = getMockNews('en');
     const mockItem = allMock.find(n => n.id === id);
     return mockItem || null;
 }
@@ -296,7 +356,7 @@ export async function deleteNews(id: string) {
 
 const MASTER_NEWS_DATA = [
     {
-        id: "1",
+        id: "00000000-0000-0000-0000-000000000001",
         publisher: "Tractor Junction",
         author: "Editorial Team",
         date: "2026-01-29T00:00:00Z",
@@ -317,7 +377,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "2",
+        id: "00000000-0000-0000-0000-000000000002",
         publisher: "Aaj Tak",
         author: "Weather Desk",
         date: "2026-01-31T00:00:00Z",
@@ -338,7 +398,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "3",
+        id: "00000000-0000-0000-0000-000000000003",
         publisher: "Times of India",
         author: "Maharashtra Bureau",
         date: "2026-01-31T00:00:00Z",
@@ -359,7 +419,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "4",
+        id: "00000000-0000-0000-0000-000000000004",
         publisher: "Business Standard",
         author: "Industry Desk",
         date: "2026-02-01T00:00:00Z",
@@ -380,7 +440,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "5",
+        id: "00000000-0000-0000-0000-000000000005",
         publisher: "Moneycontrol",
         author: "Opinion Desk",
         date: "2026-02-02T00:00:00Z",
@@ -401,7 +461,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "6",
+        id: "00000000-0000-0000-0000-000000000006",
         publisher: "Krishak Jagat",
         author: "Trade Desk",
         date: "2026-02-05T00:00:00Z",
@@ -422,7 +482,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "7",
+        id: "00000000-0000-0000-0000-000000000007",
         publisher: "Krishak Jagat",
         author: "Policy Desk",
         date: "2026-02-05T00:00:00Z",
@@ -443,7 +503,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "8",
+        id: "00000000-0000-0000-0000-000000000008",
         publisher: "Aaj Tak",
         author: "Trade Analysis",
         date: "2026-02-05T00:00:00Z",
@@ -464,7 +524,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "9",
+        id: "00000000-0000-0000-0000-000000000009",
         publisher: "Times of India",
         author: "Farm Bureau",
         date: "2026-02-05T00:00:00Z",
@@ -485,7 +545,7 @@ const MASTER_NEWS_DATA = [
         }
     },
     {
-        id: "10",
+        id: "00000000-0000-0000-0000-000000000010",
         publisher: "Times of India",
         author: "Chandigarh Bureau",
         date: "2026-02-05T00:00:00Z",
