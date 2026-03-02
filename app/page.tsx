@@ -11,7 +11,6 @@ import ImageDiagnosisPage from "@/components/pages/image-diagnosis-page"
 import FeaturesPage from "@/components/pages/features-page"
 import AboutPage from "@/components/pages/about-page"
 import ContactPage from "@/components/pages/contact-page"
-import CropCalendarPage from "@/components/pages/crop-calendar-page"
 
 function AppContent() {
   const searchParams = useSearchParams()
@@ -58,8 +57,6 @@ function AppContent() {
         return <AboutPage />
       case "contact":
         return <ContactPage />
-      case "crop-calendar":
-        return <CropCalendarPage />
       default:
         return <HomePage onNavigate={setCurrentPage} />
     }

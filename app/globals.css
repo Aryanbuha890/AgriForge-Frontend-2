@@ -132,26 +132,4 @@
   .gradient-green-brown-dark {
     @apply dark:bg-gradient-to-br dark:from-green-950 dark:to-amber-950;
   }
-
-  /* Hide scrollbars completely while keeping element scrollable */
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    overflow: -moz-scrollbars-none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-  .no-scrollbar *::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-  .no-scrollbar * {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
 }
-

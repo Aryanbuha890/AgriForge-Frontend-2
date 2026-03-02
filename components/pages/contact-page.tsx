@@ -33,7 +33,6 @@ export default function ContactPage() {
       from_name: formData.name,
       from_email: formData.email,
       subject: formData.subject,
-      title: formData.subject, // Compatibility
       message: formData.message,
     }
 
